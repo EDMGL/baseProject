@@ -1,0 +1,72 @@
+<template>
+    <lightning-card title="Dosya Yükleme" icon-name="standard:file">
+        <div class="slds-p-around_medium">
+            <p class="slds-text-body_small slds-m-bottom_medium">
+                Görsel veya dosya yüklemek için aşağıdaki alanı kullanın
+            </p>
+
+            <!-- Dosya yükleme alanı -->
+            <div class="slds-m-bottom_medium">
+                <lightning-file-upload
+                    label="Dosya Yükle"
+                    name="fileUploader"
+                    accept={acceptedFormats}
+                    record-id={recordId}
+                    multiple
+                    onuploadfinished={handleUploadFinished}
+                    onuploadstart={handleUploadStart}
+                    onuploadcomplete={handleUploadComplete}
+                    onerror={handleUploadError}>
+                </lightning-file-upload>
+            </div>
+
+            <!-- Loading durumu -->
+            <template if:true={isUploading}>
+                <div class="slds-align_absolute-center slds-m-vertical_medium">
+                    <lightning-spinner alternative-text="Yükleniyor..."></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Yüklenen dosyalar listesi -->
+            <template if:true={hasUploadedFiles}>
+                <div class="slds-m-top_medium">
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">Yüklenen Dosyalar</h3>
+                    <ul class="slds-list_dotted">
+                        <template for:each={uploadedFiles} for:item="file">
+                            <li key={file.Id} class="slds-p-around_small">
+                                <div class="slds-box slds-box_small">
+                                    <div class="slds-grid slds-gutters slds-align_absolute-center">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <lightning-icon 
+                                                icon-name="doctype:image" 
+                                                size="small"
+                                                class="slds-m-right_x-small">
+                                            </lightning-icon>
+                                            <span>{file.Name}</span>
+                                        </div>
+                                        <div class="slds-col slds-size_2-of-12">
+                                            <lightning-button-icon
+                                                icon-name="utility:delete"
+                                                alternative-text="Sil"
+                                                data-id={file.Id}
+                                                onclick={handleDeleteFile}
+                                                variant="destructive">
+                                            </lightning-button-icon>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+
+            <!-- Bilgi mesajı -->
+            <div class="slds-m-top_medium">
+                <lightning-formatted-text 
+                    value="Kabul edilen formatlar: JPG, PNG, GIF, PDF, DOC, DOCX">
+                </lightning-formatted-text>
+            </div>
+        </div>
+    </lightning-card>
+</template>

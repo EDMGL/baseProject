@@ -1,0 +1,27 @@
+.drag-item {
+    cursor: move;
+    border: 1px solid #d8dde6;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.drag-item:hover {
+    background-color: #f3f3f3;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.drag-item.drag-over {
+    border: 2px dashed #1589ee;
+    background-color: #e8f4fd;
+}
+
+.drag-handle {
+    cursor: grab;
+    color: #706e6b;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}

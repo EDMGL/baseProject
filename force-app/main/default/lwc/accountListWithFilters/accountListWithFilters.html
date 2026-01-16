@@ -1,0 +1,90 @@
+<template>
+    <lightning-card title="Account Listesi ve Filtreler" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+            <!-- Filtreler -->
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        type="search"
+                        label="Ara"
+                        placeholder="Account adı veya telefon ara..."
+                        value={searchTerm}
+                        onchange={handleSearchChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox
+                        label="Industry"
+                        value={selectedIndustry}
+                        placeholder="Tümü"
+                        options={industryOptions}
+                        onchange={handleIndustryChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <!-- Temizle butonu -->
+            <div class="slds-m-bottom_small">
+                <lightning-button
+                    label="Filtreleri Temizle"
+                    onclick={clearFilters}
+                    variant="neutral">
+                </lightning-button>
+            </div>
+
+            <!-- Loading spinner -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Yükleniyor..."></lightning-spinner>
+            </template>
+
+            <!-- Account listesi -->
+            <template if:false={isLoading}>
+                <template if:true={filteredAccounts.length}>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col">
+                                    <div class="slds-truncate" title="Account Name">Account Name</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="Phone">Phone</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="Industry">Industry</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="Created Date">Created Date</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={filteredAccounts} for:item="account">
+                                <tr key={account.Id}>
+                                    <td data-label="Account Name">
+                                        <div class="slds-truncate" title={account.Name}>{account.Name}</div>
+                                    </td>
+                                    <td data-label="Phone">
+                                        <div class="slds-truncate" title={account.Phone}>{account.Phone}</div>
+                                    </td>
+                                    <td data-label="Industry">
+                                        <div class="slds-truncate" title={account.Industry}>{account.Industry}</div>
+                                    </td>
+                                    <td data-label="Created Date">
+                                        <div class="slds-truncate">
+                                            {account.CreatedDate}
+                                        </div>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </template>
+                <template if:false={filteredAccounts.length}>
+                    <div class="slds-text-align_center slds-p-around_large">
+                        <p>Kayıt bulunamadı</p>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

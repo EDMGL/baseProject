@@ -1,0 +1,56 @@
+<template>
+    <lightning-card title="Drag & Drop Account Listesi" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+            <p class="slds-text-body_small slds-m-bottom_medium">
+                Kayıtları sürükleyip bırakarak sıralayabilirsiniz
+            </p>
+
+            <template if:true={accounts.length}>
+                <ul class="slds-list_dotted">
+                    <template for:each={accounts} for:item="account">
+                        <li 
+                            key={account.Id}
+                            class="slds-p-around_small drag-item"
+                            draggable="true"
+                            data-id={account.Id}
+                            ondragstart={handleDragStart}
+                            ondragover={handleDragOver}
+                            ondragleave={handleDragLeave}
+                            ondrop={handleDrop}>
+                            <div class="slds-grid slds-gutters slds-align_absolute-center">
+                                <div class="slds-col slds-size_1-of-12">
+                                    <lightning-icon 
+                                        icon-name="utility:drag" 
+                                        size="small"
+                                        class="drag-handle">
+                                    </lightning-icon>
+                                </div>
+                                <div class="slds-col slds-size_11-of-12">
+                                    <div class="slds-box slds-box_small slds-theme_shade">
+                                        <div class="slds-grid slds-gutters">
+                                            <div class="slds-col slds-size_1-of-3">
+                                                <strong>{account.Name}</strong>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-3">
+                                                <span>Phone: {account.Phone}</span>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-3">
+                                                <span>Industry: {account.Industry}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+            <template if:false={accounts.length}>
+                <div class="slds-text-align_center slds-p-around_large">
+                    <p>Kayıt bulunamadı</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
